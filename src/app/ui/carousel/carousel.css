@@ -1,0 +1,32 @@
+.carousel {
+    margin: 20px auto;
+    max-width: 1400px;
+}
+
+    .banner-img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+.carousel-inner {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 6%;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 45px;
+    height: 45px;
+}
+
+.carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
