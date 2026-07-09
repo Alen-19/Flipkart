@@ -2,7 +2,7 @@
   <div class="container-fluid">
 
     <!-- Company Name -->
-    <a class="navbar-brand fw-bold" href="#">KlipKart</a>
+    <a class="navbar-brand fw-bold" routerLink="/">KlipKart</a>
 
     <!-- Mobile Toggle Button -->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -14,9 +14,9 @@
     <!-- Navigation Links -->
     <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
       <div class="navbar-nav">
-        <a class="nav-link active" aria-current="page" href="#">Home</a>
-        <a class="nav-link" href="#">Products</a>
-        <a class="nav-link" href="#">Contact Us</a>
+        <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
+        <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contact Us</a>
       </div>
     </div>
 

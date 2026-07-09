@@ -1,0 +1,101 @@
+<div class="container py-5">
+  <!-- Product Detail Container -->
+  <div *ngIf=" product">
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none text-secondary">Home</a></li>
+        <li class="breadcrumb-item"><a routerLink="/products" class="text-decoration-none text-secondary">Products</a></li>
+        <li class="breadcrumb-item active text-truncate" aria-current="page" style="max-width: 250px;">{{ product.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-5">
+      <!-- Product Image Section -->
+      <div class="col-lg-6">
+        <div class="product-gallery bg-white p-4 rounded-4 shadow-sm border">
+          <div class="main-image-container position-relative overflow-hidden rounded-3 mb-3">
+            <img [src]="product.images?.[0]" class="img-fluid w-100 object-fit-contain main-product-image" [alt]="product.title" style="max-height: 450px;">
+            <span *ngIf="product.stock < 5" class="position-absolute top-0 end-0 bg-danger text-white px-3 py-1 m-3 rounded-pill fw-semibold shadow-sm fs-7">
+              Only few left!
+            </span>
+          </div>
+          <!-- Thumbnails if multiple images (for design aesthetic) -->
+          <div *ngIf="product.images && product.images.length > 1" class="d-flex gap-2 justify-content-center mt-3">
+            <div *ngFor="let img of product.images" class="thumbnail-wrapper rounded border overflow-hidden cursor-pointer" style="width: 70px; height: 70px;">
+              <img [src]="img" class="w-100 h-100 object-fit-cover" alt="product thumbnail">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Info Section -->
+      <div class="col-lg-6">
+        <div class="product-info-panel h-100 d-flex flex-column justify-content-between">
+          <div>
+            <!-- Category and Stock Badge -->
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill text-uppercase tracking-wider fw-bold font-monospace fs-7">
+                {{ product.category?.name || 'General' }}
+              </span>
+              <span *ngIf="product.stock > 0" class="badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-semibold fs-7">
+                In Stock ({{ product.stock }})
+              </span>
+              <span *ngIf="product.stock <= 0" class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-semibold fs-7">
+                Out of Stock
+              </span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="product-title display-5 fw-bold text-dark mb-2">{{ product.title }}</h1>
+
+            <!-- Ratings & Reviews -->
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="rating-stars text-warning fs-5">
+                <i class="ti ti-star-filled"></i>
+                <span class="text-muted border-start ps-3 fs-6">
+                  <strong>{{ product.rating }}</strong> / 5.0 Rating
+                </span>
+              </div>
+            </div>
+
+            <hr class="my-4 opacity-50">
+
+            <!-- Price -->
+            <div class="price-container mb-4">
+              <span class="text-muted fs-5 text-decoration-line-through me-3">₹{{ (product.price * 1.25) | number:'1.0-0' }}</span>
+              <span class="h1 text-gradient-primary fw-extrabold mb-0">₹{{ product.price }}</span>
+              <span class="badge bg-success ms-3 px-2 py-1 fs-7">20% OFF</span>
+            </div>
+
+            <!-- Description -->
+            <div class="description-container mb-4">
+              <h5 class="fw-bold text-secondary-dark mb-2">Description</h5>
+              <p class="text-muted leading-relaxed">{{ product.description }}</p>
+            </div>
+
+            <!-- Highlights / Offers -->
+            <div class="offers-container p-3 bg-light rounded-3 mb-4 border border-light-subtle">
+              <h6 class="fw-bold text-dark mb-2"><i class="ti ti-tag text-warning me-2"></i>Available Offers</h6>
+              <ul class="list-unstyled mb-0 fs-7 text-muted">
+                <li class="mb-1"><strong class="text-dark">Bank Offer</strong> 5% Unlimited Cashback on Flipkart Axis Bank Credit Card.</li>
+                <li class="mb-1"><strong class="text-dark">Special Price</strong> Get extra ₹300 off on select styles.</li>
+                <li><strong class="text-dark">Partner Offer</strong> Sign up for KlipKart Pay Later and get gift vouchers up to ₹500.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons-group d-flex gap-3 mt-auto">
+            <button class="btn btn-lg btn-warning flex-grow-1 py-3 fw-bold shadow-sm btn-add-cart d-flex align-items-center justify-content-center gap-2" [disabled]="product.stock <= 0">
+              <i class="ti ti-shopping-cart-plus fs-5"></i> Add to Cart
+            </button>
+            <button class="btn btn-lg btn-danger flex-grow-1 py-3 fw-bold shadow-sm btn-buy-now d-flex align-items-center justify-content-center gap-2" [disabled]="product.stock <= 0">
+              <i class="ti ti-bolt fs-5"></i> Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,17 +1,15 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from "./ui/navbar/navbar";
-import { Carousel } from "./ui/carousel/carousel";
-import { Categories } from "./ui/categories/categories";
+import { FooterComponent } from "./ui/footer/footer";
 
 @Component({
   selector: 'app-root',
   imports: [
     RouterOutlet,
     Navbar,
-    Carousel,
-    Categories
-  ],
+    FooterComponent
+],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
